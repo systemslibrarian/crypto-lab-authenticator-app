@@ -2,7 +2,7 @@
 
 **Written by `scripts/mutate-unit.mjs` from the run it reports. Do not edit it; run it again.**
 
-- commit: `277e6f8dc4727cf36d501d7e53031ca8b00eea36`
+- commit: `248c5ef0d743133758c23c62de44c74bd5471d96`
 - unmutated: 14 tests passed, bundle `13c7f48f0cd4`
 - restored afterwards: yes, same bundle and all tests passing
 
@@ -15,4 +15,4 @@
 | leading zeros are dropped | `src/codes/totp.ts` | `six digits are the last six of eight` | **KILLED** | `f66279e423c5` |
 | the truncation always uses the first four bytes | `src/codes/totp.ts` | `rfc 4226 appendix d` | **KILLED** | `f65d2be018aa` |
 | the bank refuses a code because the fake page sent it | `src/codes/people.ts` | `negative claim` | **KILLED** | `94ade5dc9d16` |
-| the answer is decided before the used step is checked again | `src/codes/people.ts` | `one use holds when both sign-ins arrive together` | **DOES NOT BUILD** | `` |
+| the bank waits between checking a code and remembering it | `src/codes/people.ts` | `one use holds when both sign-ins arrive together` | **KILLED** | `5a8f352274ce` |
