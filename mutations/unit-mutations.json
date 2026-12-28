@@ -49,10 +49,10 @@
     "test": "negative claim"
   },
   {
-    "break": "the answer is decided before the used step is checked again",
+    "break": "the bank waits between checking a code and remembering it",
     "file": "src/codes/people.ts",
-    "find": "made.step > this.#newest",
-    "replace": "made.step > -1",
+    "find": "    if (fresh) {\n",
+    "replace": "    if (fresh) {\n      await new Promise((done) => setTimeout(done, 20))\n",
     "test": "one use holds when both sign-ins arrive together"
   }
 ]
