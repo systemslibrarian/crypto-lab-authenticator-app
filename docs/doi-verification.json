@@ -1,0 +1,124 @@
+{
+  "checkedUtc": "2026-12-28T18:54:21.174921+00:00",
+  "scope": "Bibliographic DOI, author, year and page checks against Crossref for every DOI in src/reading.json. Works without a DOI are linked to their official page instead.",
+  "records": [
+    {
+      "doi": "10.17487/RFC4226",
+      "crossrefDoi": "10.17487/rfc4226",
+      "title": "HOTP: An HMAC-Based One-Time Password Algorithm",
+      "authors": [
+        "D. M'Raihi",
+        "M. Bellare",
+        "F. Hoornaert",
+        "D. Naccache",
+        "O. Ranen"
+      ],
+      "year": 2005,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "container": null,
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC4226",
+      "catalogId": "CL37884",
+      "citation": "D. M’Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005.",
+      "checkedUtc": "2026-12-28T18:54:06.375638+00:00"
+    },
+    {
+      "doi": "10.17487/RFC6238",
+      "crossrefDoi": "10.17487/rfc6238",
+      "title": "TOTP: Time-Based One-Time Password Algorithm",
+      "authors": [
+        "D. M'Raihi",
+        "S. Machani",
+        "M. Pei",
+        "J. Rydell"
+      ],
+      "year": 2011,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "container": null,
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6238",
+      "catalogId": null,
+      "citation": "D. M’Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, RFC Editor, 2011.",
+      "checkedUtc": "2026-12-28T18:54:08.006979+00:00"
+    },
+    {
+      "doi": "10.1109/SP.2012.44",
+      "crossrefDoi": "10.1109/sp.2012.44",
+      "title": "The Quest to Replace Passwords: A Framework for Comparative Evaluation of Web Authentication Schemes",
+      "authors": [
+        "Joseph Bonneau",
+        "Cormac Herley",
+        "Paul C. van Oorschot",
+        "Frank Stajano"
+      ],
+      "year": 2012,
+      "publisher": "IEEE",
+      "crossrefPages": "553-567",
+      "container": "2012 IEEE Symposium on Security and Privacy",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/SP.2012.44",
+      "catalogId": "CL18477",
+      "citation": "Joseph Bonneau, Cormac Herley, Paul C. van Oorschot, Frank Stajano. The Quest to Replace Passwords: A Framework for Comparative Evaluation of Web Authentication Schemes. 2012 IEEE Symposium on Security and Privacy, pp. 553–567, 2012.",
+      "checkedUtc": "2026-12-28T18:54:14.796397+00:00"
+    },
+    {
+      "doi": "10.1007/978-3-662-45472-5_24",
+      "crossrefDoi": "10.1007/978-3-662-45472-5_24",
+      "title": "On the (In)Security of Mobile Two-Factor Authentication",
+      "authors": [
+        "Alexandra Dmitrienko",
+        "Christopher Liebchen",
+        "Christian Rossow",
+        "Ahmad-Reza Sadeghi"
+      ],
+      "year": 2014,
+      "publisher": "Springer Berlin Heidelberg",
+      "crossrefPages": "365-383",
+      "container": "Lecture Notes in Computer Science",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-662-45472-5_24",
+      "catalogId": "CL28135",
+      "citation": "Alexandra Dmitrienko, Christopher Liebchen, Christian Rossow, Ahmad-Reza Sadeghi. On the (In)Security of Mobile Two-Factor Authentication. Financial Cryptography and Data Security (FC 2014), pp. 365–383, 2014.",
+      "checkedUtc": "2026-12-28T18:54:16.438435+00:00"
+    },
+    {
+      "doi": "10.1145/3460120.3484765",
+      "crossrefDoi": "10.1145/3460120.3484765",
+      "title": "Catching Transparent Phish: Analyzing and Detecting MITM Phishing Toolkits",
+      "authors": [
+        "Brian Kondracki",
+        "Babak Amin Azad",
+        "Oleksii Starov",
+        "Nick Nikiforakis"
+      ],
+      "year": 2021,
+      "publisher": "ACM",
+      "crossrefPages": "36-50",
+      "container": "Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/3460120.3484765",
+      "catalogId": null,
+      "citation": "Brian Kondracki, Babak Amin Azad, Oleksii Starov, Nick Nikiforakis. Catching Transparent Phish: Analyzing and Detecting MITM Phishing Toolkits. 2021 ACM SIGSAC Conference on Computer and Communications Security (CCS ’21), pp. 36–50, 2021.",
+      "checkedUtc": "2026-12-28T18:54:18.060746+00:00"
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-63B-4",
+      "crossrefDoi": "10.6028/nist.sp.800-63b-4",
+      "title": "NIST SP 800-63B-4:",
+      "authors": [
+        "David Temoshok",
+        "James L Fenton",
+        "Yee-Yin Choong",
+        "Naomi Lefkovitz",
+        "Andrew Regenscheid",
+        "Ryan Galluzzo",
+        "Justin P Richer"
+      ],
+      "year": 2025,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "container": null,
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-63B-4",
+      "catalogId": null,
+      "citation": "David Temoshok, James L Fenton, Yee-Yin Choong, Naomi Lefkovitz, Andrew Regenscheid, Ryan Galluzzo, Justin P Richer. Digital Identity Guidelines: Authentication and Authenticator Management. NIST SP 800-63B-4, National Institute of Standards and Technology, 2025.",
+      "checkedUtc": "2026-12-28T18:54:19.674617+00:00"
+    }
+  ]
+}

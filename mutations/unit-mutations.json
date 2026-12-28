@@ -1,0 +1,58 @@
+[
+  {
+    "break": "the bank accepts any six digits",
+    "file": "src/codes/people.ts",
+    "find": "codes.filter((made) => made.code === code)",
+    "replace": "codes.filter((made) => made.code !== '')",
+    "test": "other site"
+  },
+  {
+    "break": "the bank accepts codes two steps old",
+    "file": "src/codes/people.ts",
+    "find": "[current, current - 1].filter",
+    "replace": "[current, current - 1, current - 2].filter",
+    "test": "accepts current and previous only"
+  },
+  {
+    "break": "the bank also accepts the next step",
+    "file": "src/codes/people.ts",
+    "find": "[current, current - 1].filter",
+    "replace": "[current + 1, current, current - 1].filter",
+    "test": "accepts current and previous only"
+  },
+  {
+    "break": "the bank forgets which step was used",
+    "file": "src/codes/people.ts",
+    "find": "this.#newest = fresh.step",
+    "replace": "this.#newest = -1",
+    "test": "one use: the same code"
+  },
+  {
+    "break": "leading zeros are dropped",
+    "file": "src/codes/totp.ts",
+    "find": ".padStart(digits, '0')",
+    "replace": ".padStart(1, '0')",
+    "test": "six digits are the last six of eight"
+  },
+  {
+    "break": "the truncation always uses the first four bytes",
+    "file": "src/codes/totp.ts",
+    "find": "mac[19]! & 0x0f",
+    "replace": "mac[19]! & 0x00",
+    "test": "rfc 4226 appendix d"
+  },
+  {
+    "break": "the bank refuses a code because the fake page sent it",
+    "file": "src/codes/people.ts",
+    "find": "return realSite.signIn(this.code, now)",
+    "replace": "return realSite.signIn(`fake ${this.code}`, now)",
+    "test": "negative claim"
+  },
+  {
+    "break": "the answer is decided before the used step is checked again",
+    "file": "src/codes/people.ts",
+    "find": "made.step > this.#newest",
+    "replace": "made.step > -1",
+    "test": "one use holds when both sign-ins arrive together"
+  }
+]

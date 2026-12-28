@@ -1,0 +1,56 @@
+[
+  {
+    "label": "Where the code comes from (Steps 1 and 2)",
+    "citation": "D. M’Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005.",
+    "doi": "10.17487/RFC4226",
+    "catalogId": "CL37884",
+    "checkedUtc": "2026-12-28",
+    "note": "Section 5.3 turns a shared secret and a counter into six digits. Appendix D lists ten codes that this lab is tested against."
+  },
+  {
+    "label": "Adding the clock (Steps 1 to 3)",
+    "citation": "D. M’Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, RFC Editor, 2011.",
+    "doi": "10.17487/RFC6238",
+    "checkedUtc": "2026-12-28",
+    "note": "Uses the current half-minute as the counter. Section 5.2 is why a site may take the code just before the current one, and why it must not take the same code twice."
+  },
+  {
+    "label": "What “safe from phishing” used to mean (Steps 2 and 4)",
+    "citation": "Joseph Bonneau, Cormac Herley, Paul C. van Oorschot, Frank Stajano. The Quest to Replace Passwords: A Framework for Comparative Evaluation of Web Authentication Schemes. 2012 IEEE Symposium on Security and Privacy, pp. 553–567, 2012.",
+    "doi": "10.1109/SP.2012.44",
+    "catalogId": "CL18477",
+    "checkedUtc": "2026-12-28",
+    "note": "Rates many ways to sign in against one list of tests. Its phishing test asks whether a stolen code still works later, and says outright that it leaves out passing the code on at once. Changing codes pass that test, as Step 2 shows. Step 4 is the case it leaves out."
+  },
+  {
+    "label": "Copying the secret (What this does not promise)",
+    "citation": "Alexandra Dmitrienko, Christopher Liebchen, Christian Rossow, Ahmad-Reza Sadeghi. On the (In)Security of Mobile Two-Factor Authentication. Financial Cryptography and Data Security (FC 2014), pp. 365–383, 2014.",
+    "doi": "10.1007/978-3-662-45472-5_24",
+    "catalogId": "CL28135",
+    "checkedUtc": "2026-12-28",
+    "note": "The authors’ own test software copied a phone app’s saved secrets to another phone, which then made the same codes. They tested 2014 apps on an old version of Android, so read it for the idea and not as a report on today’s phones."
+  },
+  {
+    "label": "The fake page in real life (Step 4)",
+    "citation": "Brian Kondracki, Babak Amin Azad, Oleksii Starov, Nick Nikiforakis. Catching Transparent Phish: Analyzing and Detecting MITM Phishing Toolkits. 2021 ACM SIGSAC Conference on Computer and Communications Security (CCS ’21), pp. 36–50, 2021.",
+    "doi": "10.1145/3460120.3484765",
+    "checkedUtc": "2026-12-28",
+    "note": "Over a year the authors confirmed 1,220 websites that passed what people typed straight on to the real site. The real ones also keep the signed-in session, which Step 4 leaves out. The count covers 22 brands and one way of looking, from March 2020 to March 2021."
+  },
+  {
+    "label": "Current US government rules (Steps 3 and 4)",
+    "citation": "David Temoshok, James L Fenton, Yee-Yin Choong, Naomi Lefkovitz, Andrew Regenscheid, Ryan Galluzzo, Justin P Richer. Digital Identity Guidelines: Authentication and Authenticator Management. NIST SP 800-63B-4, National Institute of Standards and Technology, 2025.",
+    "doi": "10.6028/NIST.SP.800-63B-4",
+    "checkedUtc": "2026-12-28",
+    "note": "Sections 3.1.4 and 3.1.5 say a site must take each one-time code only once, and that these codes do not resist phishing."
+  },
+  {
+    "label": "What a passkey does differently (Step 4)",
+    "citation": "Jeff Hodges, J.C. Jones, Michael B. Jones, Akshay Kumar, Emil Lundberg (editors). Web Authentication: An API for accessing Public Key Credentials, Level 2. W3C Recommendation, 8 April 2021.",
+    "officialSource": "https://www.w3.org/TR/webauthn-2/",
+    "noDoiReason": "W3C Recommendations have no DOI",
+    "linkLabel": "official W3C page (no DOI)",
+    "checkedUtc": "2026-12-28",
+    "note": "Section 5 ties each credential to one site, and the browser and the device will not use it for any other."
+  }
+]

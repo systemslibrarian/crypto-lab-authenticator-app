@@ -1,0 +1,133 @@
+{
+  "comment": "Each entry breaks the code that decides an outcome, never the label. scripts/mutate.mjs applies and judges them.",
+  "mutations": {
+    "leading-zeros-dropped": {
+      "file": "src/codes/totp.ts",
+      "find": ".padStart(digits, '0')",
+      "replace": ".padStart(1, '0')",
+      "why": "081804 and 050471 are six digits, not five.",
+      "kills": {
+        "s1-match": {
+          "test": "step 1: both screens show 081804, the published code for this secret and time",
+          "claim": {
+            "contains": "Both screens show 081804.",
+            "result": "good"
+          }
+        },
+        "s1-phone-code": {
+          "test": "step 1: both screens show 081804, the published code for this secret and time",
+          "claim": {
+            "text": "081804",
+            "value": "081804"
+          }
+        },
+        "s1-site-code": {
+          "test": "step 1: both screens show 081804, the published code for this secret and time",
+          "claim": {
+            "text": "081804",
+            "value": "081804"
+          }
+        },
+        "s2-phone-code": {
+          "test": "step 2: 30 seconds on there is a new code and the first still works",
+          "claim": {
+            "text": "050471",
+            "value": "050471"
+          }
+        },
+        "s2-site-code": {
+          "test": "step 2: 30 seconds on there is a new code and the first still works",
+          "claim": {
+            "text": "050471",
+            "value": "050471"
+          }
+        },
+        "s4-held": {
+          "test": "step 4: the real bank accepts the code from the fake page",
+          "claim": {
+            "text": "081804",
+            "value": "081804"
+          }
+        }
+      }
+    },
+    "any-six-digits-will-do": {
+      "file": "src/codes/people.ts",
+      "find": "codes.filter((made) => made.code === code)",
+      "replace": "codes.filter((made) => made.code !== '')",
+      "why": "A code has to match one the site worked out for itself.",
+      "kills": {
+        "s2-expired": {
+          "test": "step 2: 60 seconds on the first code is refused",
+          "claim": {
+            "contains": "Your first code, 081804, is refused now. It is too old.",
+            "result": "good"
+          }
+        },
+        "s3-old-answer": {
+          "test": "step 3: the old code and the other site’s code are refused",
+          "claim": {
+            "contains": "Refused. 734088 is too old.",
+            "result": "good"
+          }
+        },
+        "s3-other-answer": {
+          "test": "step 3: the old code and the other site’s code are refused",
+          "claim": {
+            "contains": "Refused. 864983 comes from a different secret.",
+            "result": "good"
+          }
+        }
+      }
+    },
+    "previous-code-not-allowed": {
+      "file": "src/codes/people.ts",
+      "find": "[current, current - 1].filter",
+      "replace": "[current].filter",
+      "why": "RFC 6238 section 5.2 allows one step for delay.",
+      "kills": {
+        "s2-still-good": {
+          "test": "step 2: 30 seconds on there is a new code and the first still works",
+          "claim": {
+            "contains": [
+              "the bank still takes your first one, 081804"
+            ],
+            "result": "plain"
+          }
+        }
+      }
+    },
+    "used-codes-forgotten": {
+      "file": "src/codes/people.ts",
+      "find": "this.#newest = fresh.step",
+      "replace": "this.#newest = -1",
+      "why": "The site must remember which step it has accepted.",
+      "kills": {
+        "s3-twice-answer": {
+          "test": "step 3: one code works once",
+          "claim": {
+            "contains": "081804 worked for you and was refused the second time.",
+            "result": "good"
+          }
+        }
+      }
+    },
+    "code-never-passed-on": {
+      "file": "src/codes/people.ts",
+      "find": "realSite.signIn(this.code, now)",
+      "replace": "realSite.signIn('', now)",
+      "why": "The trick is that the code itself reaches the real site.",
+      "kills": {
+        "s4-fooled": {
+          "test": "step 4: the real bank accepts the code from the fake page",
+          "claim": {
+            "contains": [
+              "The bank accepted it, and the wrong person is signed in."
+            ],
+            "result": "alarm"
+          }
+        }
+      }
+    }
+  }
+}

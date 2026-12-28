@@ -1,0 +1,6 @@
+[
+  { "id": "webauthn", "title": "WebAuthn" },
+  { "id": "password-strength", "title": "How Strong Is a Password" },
+  { "id": "https-padlock", "title": "HTTPS Padlock" },
+  { "id": "time-trust", "title": "Time Trust" }
+]
