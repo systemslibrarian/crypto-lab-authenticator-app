@@ -1,0 +1,107 @@
+{
+  "generatedBy": "scripts/mutate.mjs run",
+  "note": "Machine-written from the run it reports. Do not hand-edit; re-run instead.",
+  "commit": "eced7454c2eec2807b5f60fa7914cb37741ff810",
+  "ranAt": "2026-12-28T19:27:57.005Z",
+  "suite": "npx playwright test e2e/verdicts.spec.ts e2e/claims.spec.ts e2e/verdict-coverage.spec.ts --reporter=list --retries=0",
+  "baselineTestsPassed": "17",
+  "observed": [
+    {
+      "id": "leading-zeros-dropped",
+      "verdict": "KILLED",
+      "file": "src/codes/totp.ts",
+      "markers": [
+        "s1-match",
+        "s1-phone-code",
+        "s1-site-code",
+        "s2-phone-code",
+        "s2-site-code",
+        "s4-held"
+      ],
+      "baselineHash": "13c7f48f0cd4",
+      "mutatedHash": "f66279e423c5",
+      "restoredHash": "13c7f48f0cd4",
+      "failingTests": [
+        "e2e/claims.spec.ts:18:1 › the working leads to the code on the phone, by Node’s own arithmetic",
+        "e2e/verdict-coverage.spec.ts:155:1 › every recorded mutation still applies to the source it names",
+        "e2e/verdicts.spec.ts:18:1 › step 1: both screens show 081804, the published code for this secret and time",
+        "e2e/verdicts.spec.ts:25:1 › step 2: 30 seconds on there is a new code and the first still works",
+        "e2e/verdicts.spec.ts:32:1 › step 2: 60 seconds on the first code is refused",
+        "e2e/verdicts.spec.ts:46:1 › step 3: one code works once",
+        "e2e/verdicts.spec.ts:51:1 › step 4: the real bank accepts the code from the fake page"
+      ]
+    },
+    {
+      "id": "any-six-digits-will-do",
+      "verdict": "KILLED",
+      "file": "src/codes/people.ts",
+      "markers": [
+        "s2-expired",
+        "s3-old-answer",
+        "s3-other-answer"
+      ],
+      "baselineHash": "13c7f48f0cd4",
+      "mutatedHash": "a48276cc8479",
+      "restoredHash": "13c7f48f0cd4",
+      "failingTests": [
+        "e2e/claims.spec.ts:72:1 › the conclusion of Step 3 waits for all three cheats",
+        "e2e/claims.spec.ts:89:1 › nothing can be typed, nothing is sent after the page loads, and nothing is stored",
+        "e2e/verdict-coverage.spec.ts:51:1 › check 1: every verdict and every measurement the page renders has a recorded mutation",
+        "e2e/verdict-coverage.spec.ts:74:1 › check 2: no verdict word, verdict styling or measurement renders outside a marker",
+        "e2e/verdict-coverage.spec.ts:155:1 › every recorded mutation still applies to the source it names",
+        "e2e/verdicts.spec.ts:32:1 › step 2: 60 seconds on the first code is refused",
+        "e2e/verdicts.spec.ts:39:1 › step 3: the old code and the other site’s code are refused"
+      ]
+    },
+    {
+      "id": "previous-code-not-allowed",
+      "verdict": "KILLED",
+      "file": "src/codes/people.ts",
+      "markers": [
+        "s2-still-good"
+      ],
+      "baselineHash": "13c7f48f0cd4",
+      "mutatedHash": "e14a2718cf7f",
+      "restoredHash": "13c7f48f0cd4",
+      "failingTests": [
+        "e2e/claims.spec.ts:89:1 › nothing can be typed, nothing is sent after the page loads, and nothing is stored",
+        "e2e/verdict-coverage.spec.ts:51:1 › check 1: every verdict and every measurement the page renders has a recorded mutation",
+        "e2e/verdict-coverage.spec.ts:74:1 › check 2: no verdict word, verdict styling or measurement renders outside a marker",
+        "e2e/verdict-coverage.spec.ts:155:1 › every recorded mutation still applies to the source it names",
+        "e2e/verdicts.spec.ts:25:1 › step 2: 30 seconds on there is a new code and the first still works"
+      ]
+    },
+    {
+      "id": "used-codes-forgotten",
+      "verdict": "KILLED",
+      "file": "src/codes/people.ts",
+      "markers": [
+        "s3-twice-answer"
+      ],
+      "baselineHash": "13c7f48f0cd4",
+      "mutatedHash": "7d5f9523773f",
+      "restoredHash": "13c7f48f0cd4",
+      "failingTests": [
+        "e2e/claims.spec.ts:72:1 › the conclusion of Step 3 waits for all three cheats",
+        "e2e/verdict-coverage.spec.ts:155:1 › every recorded mutation still applies to the source it names",
+        "e2e/verdicts.spec.ts:46:1 › step 3: one code works once"
+      ]
+    },
+    {
+      "id": "code-never-passed-on",
+      "verdict": "KILLED",
+      "file": "src/codes/people.ts",
+      "markers": [
+        "s4-fooled"
+      ],
+      "baselineHash": "13c7f48f0cd4",
+      "mutatedHash": "78f2857478f7",
+      "restoredHash": "13c7f48f0cd4",
+      "failingTests": [
+        "e2e/claims.spec.ts:60:1 › negative claim: a good code from the fake page signs in the wrong person, painted as an alarm",
+        "e2e/verdict-coverage.spec.ts:155:1 › every recorded mutation still applies to the source it names",
+        "e2e/verdicts.spec.ts:51:1 › step 4: the real bank accepts the code from the fake page"
+      ]
+    }
+  ]
+}

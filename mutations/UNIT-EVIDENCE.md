@@ -2,7 +2,7 @@
 
 **Written by `scripts/mutate-unit.mjs` from the run it reports. Do not edit it; run it again.**
 
-- commit: `248c5ef0d743133758c23c62de44c74bd5471d96`
+- commit: `eced7454c2eec2807b5f60fa7914cb37741ff810`
 - unmutated: 14 tests passed, bundle `13c7f48f0cd4`
 - restored afterwards: yes, same bundle and all tests passing
 
