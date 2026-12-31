@@ -11,7 +11,8 @@ import { exhibitStrip, hero, labLink, limits, mountExhibitStrip, step, working, 
  * Your Authenticator App: two screens that agree without talking, a code that expires, three cheats that fail and one
  * that works.
  *
- * The one idea is that a code proves somebody has the secret right now. It says nothing about who is asking for it.
+ * The one idea is that a good code is strong evidence somebody used the secret recently (codes stay valid for a step or two,
+ * and a six-digit match can be a fluke). It says nothing about who is asking for it.
  * Every try on this page goes through the same Site.signIn, including the fake page's.
  */
 const STEPS: readonly StepMeta[] = [

@@ -8,8 +8,8 @@
 
 ## What It Is
 
-A beginner lab about the six-digit codes many sites ask for. It has one idea: a code proves that somebody has your phone's
-secret right now. **It cannot tell who you are giving it to.** It needs no background and no maths.
+A beginner lab about the six-digit codes many sites ask for. It has one idea: a good code usually means somebody used your
+phone's secret recently. **It cannot tell who you are giving it to.** It needs no background and no maths.
 
 The codes are real. They are TOTP (RFC 6238) built on HOTP (RFC 4226), with HMAC-SHA-1 from the browser and a random 20-byte
 secret. The phone, the bank, the library and the fake page are separate objects. The fake page holds only what you give it, and
@@ -39,8 +39,9 @@ Three questions, the limits, and a closed "Show the working" with the real calcu
 
 https://systemslibrarian.github.io/crypto-lab-authenticator-app/
 
-Set it up, move the clock, try the three cheats, then type a code into the fake page. Everything runs in your browser. Nothing
-is sent anywhere and nothing is stored. There is nowhere to type a real code or setup key.
+Set it up, move the clock, try the three cheats, then type a code into the fake page. Everything runs in your browser. No secret,
+code, sign-in state, prediction or quiz answer is sent anywhere or stored; the page writes only a fixed dark-theme value to
+local storage. There is nowhere to type a real code or setup key.
 
 ## What Can Go Wrong
 
